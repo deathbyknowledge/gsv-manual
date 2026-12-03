@@ -15,7 +15,7 @@ When the person asks to connect a messenger, handle the Ship side for them:
 
 1. Run `messenger list` on `gsv` to see which messengers are enabled.
 2. Run `messenger setup ADAPTER`. Use the returned information rather than inventing a number or URL.
-3. When it returns `pairingLinks: true`, as WhatsApp and Telegram do, send the person its `setupUrl`. That page in Settings makes a one-time link while they are signed in; they send one message from it, and the page names the account that connected. There is no code for you to collect, and none reaches you. If they ask whether it worked, check `messenger list`.
+3. When it returns `pairingLinks: true`, as WhatsApp, Telegram and iMessage do, send the person its `setupUrl`. That page in Settings makes a one-time link while they are signed in; they send one message from it, and the page names the account that connected. There is no code for you to collect, and none reaches you. If they ask whether it worked, check `messenger list`.
 4. Otherwise, share its link or bot name and instructions for getting a code, and ask the person to paste the code back into this conversation. Write it to a temporary file, then run `messenger connect ADAPTER < /tmp/messenger-code.txt`. Read the code from the file so it stays out of logged shell command text, and delete the file afterwards. Report success only after the command returns `paired: true`. If the code expired, get a new one.
 5. Ask them to send a new message in the messenger to start chatting there.
 
@@ -40,6 +40,16 @@ When the operator offers WhatsApp Business, open **Settings → Messengers → W
 This messenger supports direct messages to that number, including media and approval buttons. Ship’s prose paragraphs arrive as separate messages; headings stay with the following block and lists, quotations, tables and code stay together. It does not expose a person's WhatsApp account or group conversations. Availability depends on the operator's Meta account and regional eligibility.
 
 Free-form replies require a message from the person within the last 24 hours. Outside that window, a configured Meta-approved template carries the message or a shortened preview. The full message stays in the Ship conversation; the person can open Ship or reply in WhatsApp to ask Ship about it. **Show me** is an ordinary user reply, not a command to replay queued messages. There is no messenger backlog. Approval notifications direct the person to Ship. Attachments cannot use the text template; use another authorized destination or wait for a reply. Without a configured template, out-of-window delivery fails explicitly.
+
+## iMessage
+
+When the operator offers iMessage, open **Settings → Messengers → iMessage**, or the `setupUrl` from `messenger setup imessage`. On an iPhone, **Open iMessage** opens Messages on the Ship number with "Connect my Ship" and a one-time code filled in; sending it connects that number or Apple Account. The code works once, for 10 minutes, and only for the Ship that made it. On a computer, the page shows a QR code to scan with the iPhone's camera and the code to send by hand. The page then names the number that connected; **Disconnect** removes a wrong one. A number that already talks to another Ship is asked whether to **Move it** or **Keep it**, and one without a connection is told to ask its Ship to “connect my iMessage”, with a link to create a Ship when the operator offers signup.
+
+The message must go as an iMessage (blue bubble). Ship never admits a message that arrives as SMS (green bubble), since anyone can send an SMS claiming a number; the number answers it, at most every ten minutes, that Ship talks there only through iMessage. Group chats aren't offered.
+
+Ship receives text, photos, videos, voice messages, files and locations. It replies in plain text: the first paragraph is its own message and the rest follow in one more, and each attachment follows as its own message. Attachments reach only someone who has written to the number; until they write, send text alone. There are no buttons, so choices and approval prompts arrive as numbered lists.
+
+A person who sends only STOP, or a word like it such as UNSUBSCRIBE, CANCEL or END, turns off messages from the Ship number; the word inside a longer message doesn't. Until they send START, every message to them fails, and the failure says so. When it does, reach them another way, such as the Ship app or email, and tell them to send START to the Ship number on iMessage. The number also reaches a limited number of new people each day.
 
 ## Discord
 
@@ -85,7 +95,7 @@ A message that asks something can offer [choices](../agents-assistants/conversat
 | Ship app | Buttons under Ship's latest message, until anyone writes again. |
 | WhatsApp | Up to three of at most 20 characters: reply buttons. Up to ten of at most 24: a list behind **Choose one**. Longer choices, choices beside an attachment or a link button, and messages outside the 24-hour window: a numbered list. |
 | Telegram | A reply keyboard in place of the person's keyboard, until Ship's next text message removes it. Beside an attachment or a link button: a numbered list. |
-| Discord and Slack | A numbered list under the message. |
+| iMessage, Discord and Slack | A numbered list under the message. |
 
 A tap arrives as an ordinary message with the choice's text. Under a numbered list the person may answer with the number, so read a reply such as "2" against the choices offered. Choices of a few words fit WhatsApp's buttons. WhatsApp cannot withdraw buttons, so a tap on an earlier message's button can still arrive later, as a reply to the question it answers.
 

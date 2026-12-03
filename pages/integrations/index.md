@@ -21,7 +21,7 @@ See [Publish on the open network](open-network.md).
 
 ## Messaging
 
-Private messages from a connected Telegram, Slack, or Discord account normally continue Ship. Groups, channels, and threads can be directed to a selected helper when authorized. WhatsApp Business direct messaging is also available when the operator offers it.
+Private messages from a connected Telegram, Slack, or Discord account normally continue Ship. Groups, channels, and threads can be directed to a selected helper when authorized. WhatsApp Business and iMessage direct messaging are also available when the operator offers them.
 
 Connecting a provider account and proving which external person is the signed-in Ship owner are separate steps. See [Connect and route messaging](adapters-routing.md).
 
